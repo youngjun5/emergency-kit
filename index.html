@@ -5,248 +5,328 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1인 3일분(72시간) 비상식량 키트</title>
 <meta name="description" content="물 12L 포함, 조리 없이 바로 먹는 1인 3일분 비상식량 키트">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <style>
-:root{--ink:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--accent:#c2410c;--ok:#0d7a4a;--bg:#f4f4f1;--btn:#1d1d1f}
+:root{--ink:#14202b;--sub:#5b6773;--line:#e3e7ea;--bg:#f3f5f4;--brand:#0f5c4a;--brand2:#e8f2ee;--accent:#e8590c;--card:#fff;--w:1160px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip}
-header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
-header div{max-width:480px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
-header a{color:var(--ink);text-decoration:none;font-weight:700}
-header .cartlink{font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
-main{max-width:480px;margin:0 auto;background:#fff;min-height:100vh;padding-bottom:110px}
-main.wide{max-width:900px}
-.test{background:#fff4e5;color:#8a4b00;font-size:13px;padding:9px 16px}
-section{padding:20px 16px;border-bottom:8px solid var(--bg)}
-h1{font-size:22px;line-height:1.35;margin:0 0 8px}
-h2{font-size:17px;margin:0 0 12px}
-h3{font-size:15px;margin:16px 0 8px}
-.sub{color:var(--sub);font-size:14px}
-.price{font-size:26px;font-weight:800;margin:10px 0 2px}
-.art{background:#eef3ee;border-radius:14px;margin:0 0 16px;padding:8px}
-.art svg{display:block;width:100%;height:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--sub);font-weight:500;font-size:12px}
-td.n{text-align:right;white-space:nowrap}
-ul{margin:0;padding-left:18px}li{margin:4px 0;font-size:14px}
-details{border-bottom:1px solid var(--line);padding:12px 0}
-summary{font-weight:600;font-size:15px;cursor:pointer}
-details p{margin:8px 0 0;font-size:14px;color:#3a3a3c}
-dl{display:grid;grid-template-columns:110px 1fr;gap:6px 10px;font-size:13px;margin:0}dt{color:var(--sub)}dd{margin:0}
-.why{display:grid;gap:10px}.why div{background:#f7f7f5;border-radius:12px;padding:12px 14px}.why p{margin:4px 0 0;font-size:14px;color:#3a3a3c}
-.acct{background:#fff4e5;border-radius:12px;padding:14px;margin:12px 0;font-size:15px}
-.note{font-size:12px;color:var(--sub);margin-top:8px}
+body{margin:0;font:17px/1.65 "Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:8px;background:var(--brand);display:inline-grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.cartlink{font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#fff}
+.cartlink span{display:inline-block;min-width:20px;text-align:center;background:var(--ink);color:#fff;border-radius:999px;font-size:12px;margin-left:4px;padding:0 5px}
+.test{background:#fff4e6;color:#8a4500;font-size:14px;text-align:center;padding:9px 16px}
+main{padding-bottom:110px}
+section.band{padding:56px 0}
+section.band.white{background:#fff}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.18;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.25;letter-spacing:-.015em;margin:0 0 10px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.35}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--sub);margin:0 0 24px;max-width:640px}
+.sub{color:var(--sub);font-size:15px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;color:var(--brand);background:var(--brand2);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+/* hero */
+.hero{display:grid;gap:28px;padding:28px 0 40px}
+.visual{background:linear-gradient(160deg,#e3efe9,#cfe3da);border-radius:24px;padding:28px 20px;display:grid;place-items:center}
+.visual svg{width:100%;max-width:520px;height:auto}
+.buy{background:#fff;border-radius:24px;padding:26px;box-shadow:0 1px 0 var(--line),0 12px 40px -20px rgba(20,32,43,.25)}
+.price{font-size:36px;font-weight:800;letter-spacing:-.02em;margin:4px 0 0}
+.price small{font-size:16px;font-weight:600;color:var(--sub);margin-left:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}
+.facts div{background:var(--bg);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font-size:22px;letter-spacing:-.01em}
+.facts span{font-size:14px;color:var(--sub)}
+.qtyrow{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:16px;margin-top:4px}
+.buyBtns{display:none;gap:10px;margin-top:16px}
+/* cards */
+.grid{display:grid;gap:14px}
+.card{background:#fff;border-radius:18px;padding:22px;border:1px solid var(--line)}
+.white .card{background:var(--bg);border:0}
+.card p{margin:0;color:var(--sub);font-size:16px}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--brand2);display:grid;place-items:center;margin-bottom:14px}
+.ico svg{width:24px;height:24px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.num{font-size:15px;font-weight:800;color:var(--accent);margin-bottom:6px}
+/* compare */
+.compare{display:grid;gap:14px}
+.compare .col{border-radius:18px;padding:22px}
+.compare .bad{background:#fff;border:1px dashed #c9d0d6}
+.compare .good{background:var(--brand);color:#fff}
+.compare ol{margin:10px 0 0;padding-left:20px}.compare li{margin:6px 0}
+.compare .good .sub{color:#cfe8de}
+/* contents */
+.items{display:grid;gap:12px}
+.it{display:grid;grid-template-columns:56px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px;border:1px solid var(--line)}
+.it .pic{width:56px;height:56px;border-radius:12px;background:var(--brand2);display:grid;place-items:center}
+.it .pic svg{width:30px;height:30px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.it b{font-size:17px}.it .sub{font-size:14px}
+.it .q{text-align:right;font-weight:800;font-size:18px}.it .q small{display:block;font-weight:500;color:var(--sub);font-size:13px}
+.kbar{height:8px;border-radius:99px;background:var(--bg);margin-top:8px;overflow:hidden}.kbar i{display:block;height:100%;background:var(--brand)}
+.day{background:#fff;border-radius:16px;padding:16px 18px;margin-top:14px;border:1px solid var(--line);font-size:16px}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:700;font-size:17px;cursor:pointer}
+details p{margin:10px 0 0;color:var(--sub)}
+dl{display:grid;grid-template-columns:120px 1fr;gap:8px 14px;font-size:15px;margin:0}dt{color:var(--sub)}dd{margin:0}
+/* forms & common */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
 .bar[hidden]{display:none}
-.bar div{max-width:448px;margin:0 auto;display:flex;gap:8px;align-items:center}
-button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:0 16px;min-height:48px;cursor:pointer;background:var(--btn);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-button.ghost,.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c7c7cc}
-button.sm{min-height:36px;font-size:13px;border-radius:8px;padding:0 10px}
+.bar>div{max-width:520px;margin:0 auto;display:flex;gap:8px}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:14px;padding:0 18px;min-height:52px;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+button.ghost,.btn.ghost{background:#fff;color:var(--ink);border:1px solid #c9d0d6}
+button.sm{min-height:36px;font-size:14px;border-radius:9px;padding:0 12px}
 button:disabled{opacity:.6;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #2f7dff;outline-offset:2px}
 .grow{flex:1}
-.qty{display:inline-flex;align-items:center;border:1px solid #c7c7cc;border-radius:10px}
-.qty button{background:#fff;color:var(--ink);min-height:44px;width:44px;padding:0;border-radius:10px}
-.qty span{width:32px;text-align:center;font-weight:700}
-label{display:block;font-size:13px;color:var(--sub);margin:12px 0 4px}
-input,select,textarea{font:inherit;font-size:16px;width:100%;padding:11px 12px;border:1px solid #c7c7cc;border-radius:10px;background:#fff;color:var(--ink)}
+.qty{display:inline-flex;align-items:center;border:1px solid #c9d0d6;border-radius:12px;background:#fff}
+.qty button{background:#fff;color:var(--ink);min-height:44px;width:44px;padding:0;border-radius:12px}
+.qty span{width:34px;text-align:center;font-weight:800}
+.box{background:#fff;border-radius:20px;padding:22px;margin:0 0 14px;border:1px solid var(--line)}
+.box h2{font-size:21px;margin-bottom:6px}
+label{display:block;font-size:14px;color:var(--sub);margin:14px 0 6px;font-weight:600}
+input,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid #c9d0d6;border-radius:12px;background:#fff;color:var(--ink)}
+input[readonly]{background:#f6f7f8}
 input[hidden]{display:none}
 .row{display:flex;gap:8px}.row>*{flex:1}
-.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:10px 0}
-.chk input{width:20px;height:20px;flex:none;margin-top:2px}
-.chk label{margin:0;color:var(--ink);font-size:14px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:12px 0}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+.chk label{margin:0;color:var(--ink);font-size:15px;font-weight:500}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.opt{border:1px solid #c7c7cc;border-radius:10px;padding:12px;font-size:14px;color:var(--ink);margin:0;display:flex;gap:8px;align-items:center;cursor:pointer}
+.opt{border:1px solid #c9d0d6;border-radius:12px;padding:13px;font-size:15px;color:var(--ink);margin:0;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
 .opt input{width:18px;height:18px;flex:none}
-.opt:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.panel{background:#f7f7f5;border-radius:10px;padding:4px 12px 12px;margin-top:10px}
+.opt:has(input:checked){border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);background:var(--brand2)}
+.panel{background:var(--bg);border-radius:12px;padding:4px 14px 14px;margin-top:10px}
 .panel[hidden]{display:none}
-.sum{font-size:15px}.sum div{display:flex;justify-content:space-between;padding:4px 0}
-.sum .tot{font-size:19px;font-weight:800;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
-.err{color:#c62828;font-size:14px;margin-top:8px;font-weight:600}
-.item{display:flex;gap:12px;align-items:center}
-.thumb{width:72px;height:72px;border-radius:10px;background:#eef3ee;flex:none;display:grid;place-items:center;font-size:12px;color:var(--ok);font-weight:700;text-align:center}
-.empty{text-align:center;padding:48px 16px;color:var(--sub)}
-.modal{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
-.modal[hidden]{display:none}
-.sheet{background:#fff;width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
-.card{border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px;font-size:14px}
-.card b{font-size:15px}
-.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e8e8ed}
-.badge.new{background:#fff0e0;color:var(--accent)}.badge.done{background:#e3f4ea;color:var(--ok)}
-.kv{display:grid;grid-template-columns:90px 1fr;gap:3px 8px;margin:8px 0;font-size:14px}.kv span:nth-child(odd){color:var(--sub)}
-.kv span{overflow-wrap:anywhere}
-footer{max-width:480px;margin:0 auto;padding:16px 16px 120px;font-size:12px;color:var(--sub)}
-footer a{color:var(--sub)}
+.sum{font-size:16px}.sum div{display:flex;justify-content:space-between;padding:5px 0}
+.sum .tot{font-size:21px;font-weight:800;border-top:1px solid var(--line);margin-top:8px;padding-top:12px}
+.err{color:#c62828;font-size:15px;margin-top:10px;font-weight:700}
+.item{display:flex;gap:14px;align-items:center}
+.thumb{width:72px;height:72px;border-radius:14px;background:var(--brand2);flex:none;display:grid;place-items:center;font-size:13px;color:var(--brand);font-weight:800;text-align:center;line-height:1.3}
+.empty{text-align:center;padding:56px 16px;color:var(--sub)}
+.kv{display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:15px}.kv span:nth-child(odd){color:var(--sub)}.kv span{overflow-wrap:anywhere}
+.narrow{max-width:640px;margin:0 auto;padding:28px 20px}
+footer{text-align:center;padding:24px 16px 130px;font-size:13px;color:var(--sub)}
+/* ---------- PC ---------- */
+@media(min-width:900px){
+  .hero{grid-template-columns:1.15fr 1fr;align-items:start;padding:44px 0 64px}
+  .visual{position:sticky;top:84px;min-height:520px;padding:44px}
+  .buyBtns{display:flex}
+  #v-shop~.bar{display:none}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compare{grid-template-columns:1fr 1fr}
+  .split{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+  .co{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;align-items:start;max-width:var(--w);margin:0 auto;padding:28px 20px}
+  .co .side{position:sticky;top:84px}
+  .bar.pc-hide{display:none}
+  .pcpay{display:inline-flex!important}
+}
+.pcpay{display:none}
+@media(min-width:600px) and (max-width:899px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
-
 </head>
 <body>
-<header><div><a href="#shop">72시간 비상식량</a><a class="cartlink" href="#cart">장바구니 <span id="cartN">0</span></a></div></header>
+<header><div class="wrap"><a class="logo" href="#shop"><i>72</i>72시간 비상식량</a><a class="cartlink" href="#cart">장바구니<span id="cartN">0</span></a></div></header>
 
 <main id="v-shop">
   <div class="test">테스트 판매 중이에요. 결제는 테스트 모드라 실제로 돈이 빠져나가지 않아요.</div>
-  <section>
-    <div class="art"><svg viewBox="0 0 400 220" role="img" aria-label="물 6병, 참치캔 6개, 크래커, 땅콩버터, 단백질바 구성 그림">
-      <rect x="0" y="170" width="400" height="50" fill="#d9e4d9"/>
-      <g fill="#cfe6f5" stroke="#5b8fb0" stroke-width="2">
-        <rect x="18" y="60" width="34" height="112" rx="8"/><rect x="58" y="60" width="34" height="112" rx="8"/><rect x="98" y="60" width="34" height="112" rx="8"/>
-        <rect x="24" y="44" width="22" height="18" rx="3"/><rect x="64" y="44" width="22" height="18" rx="3"/><rect x="104" y="44" width="22" height="18" rx="3"/></g>
-      <text x="75" y="200" font-size="13" text-anchor="middle" fill="#2f4f3f">물 2L × 6</text>
-      <g fill="#e9eef1" stroke="#7a8a93" stroke-width="2">
-        <ellipse cx="170" cy="160" rx="20" ry="7"/><rect x="150" y="136" width="40" height="24"/><ellipse cx="170" cy="136" rx="20" ry="7"/>
-        <ellipse cx="215" cy="160" rx="20" ry="7"/><rect x="195" y="136" width="40" height="24"/><ellipse cx="215" cy="136" rx="20" ry="7"/>
-        <ellipse cx="192" cy="128" rx="20" ry="7"/><rect x="172" y="104" width="40" height="24"/><ellipse cx="192" cy="104" rx="20" ry="7"/></g>
-      <text x="192" y="200" font-size="13" text-anchor="middle" fill="#2f4f3f">참치 × 6</text>
-      <rect x="250" y="88" width="58" height="84" rx="6" fill="#f3c74a" stroke="#b98a12" stroke-width="2"/>
-      <circle cx="268" cy="118" r="4" fill="#b98a12"/><circle cx="290" cy="132" r="4" fill="#b98a12"/><circle cx="272" cy="150" r="4" fill="#b98a12"/>
-      <text x="279" y="200" font-size="13" text-anchor="middle" fill="#2f4f3f">크래커</text>
-      <rect x="318" y="112" width="48" height="60" rx="8" fill="#e7b98a" stroke="#9a6a3a" stroke-width="2"/><rect x="316" y="100" width="52" height="16" rx="4" fill="#c9302c"/>
-      <rect x="330" y="60" width="56" height="26" rx="5" fill="#8b5a3c" transform="rotate(-12 358 73)"/>
-      <text x="350" y="200" font-size="13" text-anchor="middle" fill="#2f4f3f">땅콩버터·바</text>
+  <div class="wrap hero">
+    <div class="visual"><svg viewBox="0 0 400 240" role="img" aria-label="물 6병, 참치캔 6개, 크래커 2봉, 땅콩버터, 단백질바 구성 그림">
+      <ellipse cx="200" cy="214" rx="190" ry="16" fill="#b9d4c8"/>
+      <g fill="#e8f4fb" stroke="#3d7ea6" stroke-width="2.5">
+        <rect x="16" y="66" width="36" height="140" rx="10"/><rect x="58" y="66" width="36" height="140" rx="10"/><rect x="100" y="66" width="36" height="140" rx="10"/>
+        <rect x="24" y="48" width="20" height="20" rx="4" fill="#3d7ea6"/><rect x="66" y="48" width="20" height="20" rx="4" fill="#3d7ea6"/><rect x="108" y="48" width="20" height="20" rx="4" fill="#3d7ea6"/></g>
+      <g fill="none" stroke="#9cc8e2" stroke-width="2"><path d="M22 110h24M64 110h24M106 110h24"/></g>
+      <g fill="#dfe5ea" stroke="#5f6f7b" stroke-width="2.5">
+        <rect x="150" y="168" width="44" height="34" rx="4"/><rect x="198" y="168" width="44" height="34" rx="4"/><rect x="174" y="132" width="44" height="34" rx="4"/></g>
+      <g fill="none" stroke="#5f6f7b" stroke-width="1.5"><path d="M150 176h44M198 176h44M174 140h44"/></g>
+      <rect x="254" y="92" width="62" height="110" rx="8" fill="#f2c14e" stroke="#a87b0f" stroke-width="2.5"/>
+      <g fill="#a87b0f"><circle cx="272" cy="124" r="4"/><circle cx="296" cy="140" r="4"/><circle cx="276" cy="162" r="4"/><circle cx="300" cy="178" r="4"/></g>
+      <rect x="326" y="134" width="56" height="68" rx="10" fill="#e3b07c" stroke="#8e5d2e" stroke-width="2.5"/><rect x="323" y="120" width="62" height="18" rx="5" fill="#c4442e"/>
+      <rect x="300" y="64" width="72" height="30" rx="7" fill="#6f4a33" transform="rotate(-10 336 79)"/>
     </svg></div>
-    <h1>1인 3일분(72시간) 비상식량 키트 — 물 12L 포함, 조리 없이 바로 먹는 구성</h1>
-    <p class="sub">적십자·미국 Ready.gov 권고 목록 그대로, 불·물 없이 바로 먹는 크래커·땅콩버터·참치·단백질바에 마실 물 12L까지 담았어요. 식량 약 5,900kcal(하루 약 1,960kcal), 물 하루 4L.</p>
-    <div class="price">39,900원</div>
-    <div class="sub">배송비 3,000원 · 보통 주문 다음 날 도착</div>
-    <div style="margin-top:14px;display:flex;align-items:center;gap:12px"><span class="sub">수량</span>
-      <span class="qty"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><span id="pq">1</span><button type="button" data-q="1" aria-label="수량 늘리기">+</button></span></div>
-  </section>
-  <section>
-    <h2>왜 지금 준비해야 할까요</h2>
-    <p>지진·태풍·대규모 정전·단수가 나면 처음 사흘(72시간)이 가장 어려워요. 도로가 끊기고 마트가 문을 닫거나 물건이 동나며, 구조와 구호물자가 집집마다 닿기까지 시간이 걸려요. 그래서 미국 Ready.gov, 적십자, 일본 정부 모두 <b>"최소 3일 동안 스스로 버틸 음식과 물"</b>을 집에 두라고 권해요.</p>
-    <ul>
-      <li><b>불·전기·가스가 없어도</b> 바로 먹을 수 있어야 해요. 이 키트는 조리할 게 하나도 없어요.</li>
-      <li><b>물이 가장 먼저 떨어져요.</b> 단수가 되면 마실 물부터 구하기 어려워요. 하루 4L씩 3일분 12L를 넣었어요.</li>
-      <li><b>평소엔 잊고 있다가</b> 필요할 때 꺼내면 돼요. 상온 보관이라 현관 수납장이나 베란다 선반에 두면 끝이에요.</li>
-    </ul>
-  </section>
-  <section>
-    <h2>왜 따로 말고, 한 번에 사야 할까요</h2>
-    <div class="why">
-      <div><b>고민이 끝나 있어요</b><p>무엇을, 몇 개나 사야 3일을 버티는지 직접 계산하려면 품목마다 열량을 찾아 더해야 해요. 이 키트는 권고 목록과 하루 약 1,960kcal에 맞춰 구성과 수량을 이미 정해 뒀어요.</p></div>
-      <div><b>빠지는 게 없어요</b><p>따로 사다 보면 물을 빼먹거나, 단백질 없이 과자만 사거나, 조리가 필요한 걸 사기 쉬워요. 주식·단백질·간식·물이 한 세트로 같이 와요.</p></div>
-      <div><b>주문 한 번, 배송 한 번</b><p>여러 쇼핑몰을 돌며 장바구니를 채우고 배송비를 여러 번 낼 필요가 없어요. 주문 한 번에 모든 구성품이 다음 날 함께 도착해요.</p></div>
-      <div><b>선물로도 그대로</b><p>혼자 사는 부모님·자녀에게 주소만 바꿔 보내면 돼요. 받는 분은 따로 준비할 게 없어요.</p></div>
+    <div class="buy">
+      <span class="eyebrow">1인 · 72시간 · 조리 없이</span>
+      <h1>정전·단수에도<br>3일을 버티는 한 박스</h1>
+      <p class="lead">마실 물 12L와 바로 먹는 음식 약 5,900kcal. 적십자·미국 Ready.gov가 권하는 목록 그대로 담았어요.</p>
+      <div class="price">39,900원<small>배송비 3,000원</small></div>
+      <div class="sub">보통 주문 다음 날 도착</div>
+      <div class="facts">
+        <div><b>3일분</b><span>성인 1명 기준</span></div>
+        <div><b>물 12L</b><span>하루 4L</span></div>
+        <div><b>5,900kcal</b><span>하루 약 1,960kcal</span></div>
+        <div><b>조리 0</b><span>불·전기 없이 바로</span></div>
+      </div>
+      <div class="qtyrow"><span class="sub">수량</span>
+        <span class="qty"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><span id="pq">1</span><button type="button" data-q="1" aria-label="수량 늘리기">+</button></span></div>
+      <div class="buyBtns"><button type="button" class="ghost grow" id="addCart2" data-act="addCart">장바구니 담기</button><button type="button" class="grow" data-act="buyNow">바로 구매</button></div>
+    </div>
+  </div>
+
+  <section class="band white">
+    <div class="wrap">
+      <span class="eyebrow">왜 필요할까요</span>
+      <h2>재난 뒤 첫 72시간은 스스로 버텨야 해요</h2>
+      <p class="lead">지진·태풍·대정전이 나면 마트는 닫히고, 구호물자가 집까지 오는 데 시간이 걸려요. 그래서 여러 나라 정부와 적십자가 "최소 3일분 음식과 물"을 집에 두라고 권해요.</p>
+      <div class="grid g3">
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><h3>전기·가스가 끊겨도</h3><p>조리할 게 하나도 없어요. 뜯어서 바로 먹으면 돼요.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2s6 7 6 12a6 6 0 0 1-12 0c0-5 6-12 6-12z"/></svg></div><h3>물이 가장 먼저 떨어져요</h3><p>단수가 되면 마실 물부터 구하기 어려워요. 하루 4L씩 12L를 넣었어요.</p></div>
+        <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div><h3>평소엔 잊고 두세요</h3><p>상온 보관이라 현관 수납장이나 베란다 선반에 두면 끝이에요.</p></div>
+      </div>
     </div>
   </section>
-  <section>
-    <h2>구성품</h2>
-    <table>
-      <tr><th>품목</th><th>수량</th><th>열량(kcal)</th></tr>
-      <tr><td>한입 참깨크래커 200g<br><small class="sub">탄수화물 주식</small></td><td class="n">2봉</td><td class="n">약 2,000</td></tr>
-      <tr><td>피넛버터 크리미 340g<br><small class="sub">크래커에 발라 먹는 지방·단백질</small></td><td class="n">1통</td><td class="n">약 2,000</td></tr>
-      <tr><td>담백한 살코기참치 90g<br><small class="sub">단백질 · 원터치 캔</small></td><td class="n">6캔</td><td class="n">약 900</td></tr>
-      <tr><td>단백질바 미니 224g<br><small class="sub">바로 먹는 간식</small></td><td class="n">1봉</td><td class="n">약 975</td></tr>
-      <tr><td>미네랄워터 2L<br><small class="sub">마실 물</small></td><td class="n">6병</td><td class="n">–</td></tr>
-      <tr><td><b>합계 (하루 약 1,960)</b></td><td></td><td class="n"><b>약 5,875</b></td></tr>
-    </table>
-    <p class="note">하루 예시: 크래커 2/3봉 + 땅콩버터 1/3통 + 참치 2캔 + 단백질바 1/3봉 + 물 4L. 열량은 비슷한 제품 표시값으로 잡은 추정치예요.</p>
+
+  <section class="band">
+    <div class="wrap">
+      <span class="eyebrow">왜 한 번에</span>
+      <h2>따로 사지 말고, 키트로 한 번에</h2>
+      <p class="lead">필요한 걸 다 알아도, 직접 모으면 생각보다 손이 많이 가요.</p>
+      <div class="compare">
+        <div class="col bad"><h3>직접 따로 준비하면</h3>
+          <ol class="sub"><li>3일에 무엇이 얼마나 필요한지 찾아보고</li><li>품목마다 열량을 더해 수량을 맞추고</li><li>물·단백질·주식 중 빠진 게 없는지 확인하고</li><li>여러 번 주문하고 배송비도 여러 번</li></ol></div>
+        <div class="col good"><h3>이 키트로 준비하면</h3>
+          <ol><li>구성·수량·열량 계산이 이미 끝나 있어요</li><li>주식·단백질·간식·물이 빠짐없이 한 세트</li><li>주문 한 번, 배송비 한 번, 다음 날 도착</li><li>주소만 바꾸면 부모님·자녀에게 선물로</li></ol></div>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>배송 안내</h2>
-    <ul>
-      <li>결제 완료 후 당일 주문을 넣고, 보통 다음 날 도착해요.</li>
-      <li>지역에 따라 배송이 안 되거나 늦을 수 있어요. 주문 후 배송 가능 여부를 확인해 연락드려요.</li>
-      <li>구성품이 박스 2개 이상으로 나뉘어 올 수 있어요.</li>
-    </ul>
+
+  <section class="band white">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">구성품</span>
+        <h2>5가지, 3일치</h2>
+        <p class="lead">크래커에 땅콩버터를 발라 한 끼, 참치로 단백질, 단백질바로 간식, 그리고 물.</p>
+        <div class="day"><b>하루 이렇게 드세요</b><br><span class="sub">크래커 2/3봉 + 땅콩버터 1/3통 + 참치 2캔 + 단백질바 1/3봉 + 물 4L</span></div>
+        <p class="sub" style="margin-top:12px">열량은 비슷한 제품 표시값으로 잡은 추정치예요.</p>
+      </div>
+      <div class="items">
+        <div class="it"><div class="pic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/><circle cx="12" cy="14" r="1"/></svg></div><div><b>한입 참깨크래커 200g</b><div class="sub">주식 · 탄수화물</div><div class="kbar"><i style="width:68%"></i></div></div><div class="q">2봉<small>약 2,000kcal</small></div></div>
+        <div class="it"><div class="pic"><svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="3"/><path d="M5 5h14v3H5z"/></svg></div><div><b>피넛버터 크리미 340g</b><div class="sub">지방 · 단백질</div><div class="kbar"><i style="width:68%"></i></div></div><div class="q">1통<small>약 2,000kcal</small></div></div>
+        <div class="it"><div class="pic"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3"/><path d="M4 8v8c0 1.7 3.6 3 8 3s8-1.3 8-3V8"/></svg></div><div><b>담백한 살코기참치 90g</b><div class="sub">단백질 · 원터치 캔</div><div class="kbar"><i style="width:31%"></i></div></div><div class="q">6캔<small>약 900kcal</small></div></div>
+        <div class="it"><div class="pic"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="2"/><path d="M7 9v6M11 9v6"/></svg></div><div><b>단백질바 미니 224g</b><div class="sub">간식</div><div class="kbar"><i style="width:33%"></i></div></div><div class="q">1봉<small>약 975kcal</small></div></div>
+        <div class="it"><div class="pic"><svg viewBox="0 0 24 24"><path d="M9 2h6v3l2 3v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8l2-3z"/></svg></div><div><b>미네랄워터 2L</b><div class="sub">마실 물</div><div class="kbar"><i style="width:100%;background:#3d7ea6"></i></div></div><div class="q">6병<small>12L</small></div></div>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>자주 묻는 질문</h2>
-    <details><summary>정말 3일분이 맞나요?</summary><p>네. 성인 1명 기준 식량 약 5,900kcal(하루 약 1,960kcal), 물 12L(하루 4L)예요. 구명정·재난용 비상식량 3일분 기준(3,600kcal)보다 많고, 물은 미국 권고(하루 약 3.8L)와 일본 권고(하루 3L)를 모두 넘어요.</p></details>
-    <details><summary>불·물 없이 먹을 수 있나요?</summary><p>네. 전부 조리 없이 바로 먹는 음식이에요. 크래커에 땅콩버터를 발라 드시면 한 끼가 돼요.</p></details>
-    <details><summary>유통기한은요?</summary><p>제품마다 달라요. 물(먹는샘물)은 다른 품목보다 유통기한이 짧으니 날짜를 보고 먼저 바꿔 주세요.</p></details>
-    <details><summary>교환·반품은 어떻게 하나요?</summary><p>받은 날로부터 7일 안에 신청하실 수 있어요. 단순 변심은 미개봉 상태일 때만 가능하고 왕복 배송비를 부담하셔야 해요. 파손·오배송은 판매자가 부담해요.</p></details>
+
+  <section class="band">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">배송</span>
+        <h2>주문 다음 날, 한 번에</h2>
+        <div class="grid" style="margin-top:16px">
+          <div class="card"><div class="num">01</div><h3>결제 완료 후 당일 주문 접수</h3><p>보통 다음 날 도착해요.</p></div>
+          <div class="card"><div class="num">02</div><h3>지역에 따라 늦을 수 있어요</h3><p>배송이 안 되는 지역이면 결제 후 바로 연락드려요.</p></div>
+          <div class="card"><div class="num">03</div><h3>박스가 나뉘어 올 수 있어요</h3><p>물이 무거워 2개 이상으로 나뉠 수 있어요.</p></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow">자주 묻는 질문</span>
+        <h2>궁금한 점</h2>
+        <details open><summary>정말 3일분이 맞나요?</summary><p>네. 성인 1명 기준 식량 약 5,900kcal(하루 약 1,960kcal), 물 12L(하루 4L)예요. 재난용 비상식량 3일분 기준(3,600kcal)보다 많고, 물은 미국 권고(하루 약 3.8L)와 일본 권고(하루 3L)를 모두 넘어요.</p></details>
+        <details><summary>불·물 없이 먹을 수 있나요?</summary><p>네. 전부 조리 없이 바로 먹는 음식이에요. 크래커에 땅콩버터를 발라 드시면 한 끼가 돼요.</p></details>
+        <details><summary>유통기한은요?</summary><p>제품마다 달라요. 물(먹는샘물)은 다른 품목보다 유통기한이 짧으니 날짜를 보고 먼저 바꿔 주세요.</p></details>
+        <details><summary>교환·반품은 어떻게 하나요?</summary><p>받은 날로부터 7일 안에 신청하실 수 있어요. 단순 변심은 미개봉 상태일 때만 가능하고 왕복 배송비를 부담하셔야 해요. 파손·오배송은 판매자가 부담해요.</p></details>
+      </div>
+    </div>
   </section>
-  <section>
-    <h2>상품정보 제공고시</h2>
-    <dl>
-      <dt>식품 유형</dt><dd>구성품별 표시 참조 (과자류·땅콩버터·통조림·먹는샘물)</dd>
-      <dt>제조사</dt><dd>노브랜드(이마트) 구성품별 제조원 표시 참조</dd>
-      <dt>소비기한</dt><dd>구성품별 제조사 포장 표시 참조</dd>
-      <dt>알레르기</dt><dd>땅콩, 참깨, 밀 등 포함 · 포장 표시 확인</dd>
-      <dt>보관방법</dt><dd>직사광선을 피해 상온 보관</dd>
-      <dt>판매자</dt><dd>테스트 판매자 (정보 입력 예정)</dd>
-      <dt>교환·반품</dt><dd>수령 후 7일 이내, 단순 변심은 미개봉 시</dd>
-    </dl>
+
+  <section class="band white">
+    <div class="wrap">
+      <h2 style="font-size:20px">상품정보 제공고시</h2>
+      <dl>
+        <dt>식품 유형</dt><dd>구성품별 표시 참조 (과자류·땅콩버터·통조림·먹는샘물)</dd>
+        <dt>제조사</dt><dd>노브랜드(이마트) 구성품별 제조원 표시 참조</dd>
+        <dt>소비기한</dt><dd>구성품별 제조사 포장 표시 참조</dd>
+        <dt>알레르기</dt><dd>땅콩, 참깨, 밀 등 포함 · 포장 표시 확인</dd>
+        <dt>보관방법</dt><dd>직사광선을 피해 상온 보관</dd>
+        <dt>판매자</dt><dd>테스트 판매자 (정보 입력 예정)</dd>
+        <dt>교환·반품</dt><dd>수령 후 7일 이내, 단순 변심은 미개봉 시</dd>
+      </dl>
+    </div>
   </section>
 </main>
 
 <main id="v-cart" hidden>
-  <section><h2>장바구니</h2><div id="cartBody"></div></section>
+  <div class="narrow"><div class="box"><h2>장바구니</h2><div id="cartBody"></div></div></div>
 </main>
 
 <main id="v-checkout" hidden>
   <div class="test">테스트 결제 단계예요. 결제창은 실제와 같지만 돈은 빠져나가지 않아요.</div>
-  <form id="co" novalidate>
-  <section>
-    <h2>주문 상품</h2>
-    <div class="item"><div class="thumb">3일분<br>키트</div><div class="grow"><b>1인 3일분 비상식량 키트</b><div class="sub">수량 <span id="coQ">1</span>개</div></div><b id="coAmt">39,900원</b></div>
-  </section>
-  <section>
-    <h2>주문자 정보</h2>
-    <label for="bName">이름</label><input id="bName" autocomplete="name">
-    <label for="bTel">휴대폰 번호</label><input id="bTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
-    <label for="bMail">이메일 (주문 내역 안내)</label><input id="bMail" type="email" autocomplete="email">
-  </section>
-  <section>
-    <h2>배송지</h2>
-    <div class="chk"><input id="same" type="checkbox" checked><label for="same">주문자 정보와 같아요</label></div>
-    <label for="rName">받는 분</label><input id="rName">
-    <label for="rTel">받는 분 휴대폰</label><input id="rTel" type="tel" inputmode="tel">
-    <label for="addr1">주소</label>
-    <div class="row"><input id="zip" readonly placeholder="우편번호" style="flex:0 0 110px"><button type="button" class="ghost" id="findAddr">주소 검색</button></div>
-    <input id="addr1" readonly placeholder="주소 검색을 눌러 도로명·건물명으로 찾아 주세요" style="margin-top:8px">
-    <div id="addrBox" hidden style="margin-top:8px;border:1px solid #c7c7cc;border-radius:10px;overflow:hidden">
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;background:#f7f7f5"><span class="sub">도로명, 건물명, 지번 중 하나만 입력하세요</span><button type="button" class="ghost sm" id="closeAddr">닫기</button></div>
-      <div id="addrWrap" style="height:440px"></div>
+  <form id="co" class="co" novalidate>
+  <div>
+    <div class="box">
+      <h2>주문자 정보</h2>
+      <label for="bName">이름</label><input id="bName" autocomplete="name">
+      <div class="row"><div><label for="bTel">휴대폰 번호</label><input id="bTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></div>
+      <div><label for="bMail">이메일</label><input id="bMail" type="email" autocomplete="email"></div></div>
     </div>
-    <label for="addr2">상세주소</label><input id="addr2" autocomplete="address-line2" placeholder="동·호수">
-    <label for="memo">배송 요청사항</label>
-    <select id="memo"><option>문 앞에 놓아주세요</option><option>직접 받을게요 (부재 시 문 앞)</option><option>경비실에 맡겨주세요</option><option>택배함에 넣어주세요</option><option value="etc">직접 입력</option></select>
-    <input id="memoTxt" placeholder="요청사항을 적어주세요" hidden style="margin-top:8px">
-    <label for="gate">공동현관 출입</label>
-    <select id="gate"><option>자유 출입 가능</option><option>경비실 호출</option><option value="note">출입 방법 직접 입력</option></select>
-    <input id="gateTxt" placeholder="예: 호출 버튼 #101" hidden style="margin-top:8px">
-  </section>
-  <section>
-    <h2>배송 방법</h2>
-    <div class="opts">
-      <label class="opt"><input type="radio" name="dlv" value="fast" checked>빠른 배송 (다음 날)</label>
-      <label class="opt"><input type="radio" name="dlv" value="date">희망일 지정</label>
+    <div class="box">
+      <h2>배송지</h2>
+      <div class="chk"><input id="same" type="checkbox" checked><label for="same">주문자 정보와 같아요</label></div>
+      <div class="row"><div><label for="rName">받는 분</label><input id="rName"></div><div><label for="rTel">받는 분 휴대폰</label><input id="rTel" type="tel" inputmode="tel"></div></div>
+      <label for="addr1">주소</label>
+      <div class="row"><input id="zip" readonly placeholder="우편번호" style="flex:0 0 120px"><button type="button" class="ghost" id="findAddr">주소 검색</button></div>
+      <input id="addr1" readonly placeholder="주소 검색을 눌러 도로명·건물명으로 찾아 주세요" style="margin-top:8px">
+      <div id="addrBox" hidden style="margin-top:8px;border:1px solid #c9d0d6;border-radius:12px;overflow:hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg)"><span class="sub">도로명, 건물명, 지번 중 하나만 입력하세요</span><button type="button" class="ghost sm" id="closeAddr">닫기</button></div>
+        <div id="addrWrap" style="height:460px"></div>
+      </div>
+      <label for="addr2">상세주소</label><input id="addr2" autocomplete="address-line2" placeholder="동·호수">
+      <div class="row"><div><label for="memo">배송 요청사항</label>
+      <select id="memo"><option>문 앞에 놓아주세요</option><option>직접 받을게요 (부재 시 문 앞)</option><option>경비실에 맡겨주세요</option><option>택배함에 넣어주세요</option><option value="etc">직접 입력</option></select></div>
+      <div><label for="gate">공동현관 출입</label>
+      <select id="gate"><option>자유 출입 가능</option><option>경비실 호출</option><option value="note">출입 방법 직접 입력</option></select></div></div>
+      <input id="memoTxt" placeholder="요청사항을 적어주세요" hidden style="margin-top:8px">
+      <input id="gateTxt" placeholder="예: 호출 버튼 #101" hidden style="margin-top:8px">
     </div>
-    <div class="panel" id="dlvDate" hidden>
-      <div class="row"><div><label for="wantDay">희망일</label><input id="wantDay" type="date"></div>
-      <div><label for="wantTime">시간대</label><select id="wantTime"><option>오전 (7~11시)</option><option>오후 (11~17시)</option><option>저녁 (17~22시)</option></select></div></div>
+    <div class="box">
+      <h2>배송 방법</h2>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="dlv" value="fast" checked>빠른 배송 (다음 날)</label>
+        <label class="opt"><input type="radio" name="dlv" value="date">희망일 지정</label>
+      </div>
+      <div class="panel" id="dlvDate" hidden>
+        <div class="row"><div><label for="wantDay">희망일</label><input id="wantDay" type="date"></div>
+        <div><label for="wantTime">시간대</label><select id="wantTime"><option>오전 (7~11시)</option><option>오후 (11~17시)</option><option>저녁 (17~22시)</option></select></div></div>
+      </div>
     </div>
-  </section>
-  <section>
-    <h2>결제 금액</h2>
-    <div class="sum"><div><span>상품 금액</span><span id="sItems">39,900원</span></div><div><span>배송비</span><span>3,000원</span></div><div class="tot"><span>총 결제 금액</span><span id="sTot">42,900원</span></div></div>
-  </section>
-  <section>
-    <h2>결제 수단</h2>
-    <p class="sub" id="payLoading">결제 수단을 불러오는 중…</p>
-    <div id="payment-method"></div>
-    <div id="agreement"></div>
-    <div class="chk"><input class="ag" id="ag2" type="checkbox"><label for="ag2">(필수) 개인정보 수집·이용 동의 — 이름, 연락처, 이메일, 주소를 주문 처리와 배송에 쓰고, 거래 후 5년 보관해요</label></div>
-    <div class="chk"><input class="ag" id="ag3" type="checkbox"><label for="ag3">(필수) 개인정보 제3자 제공 동의 — 받는 분 이름·연락처·주소를 배송을 위해 구성품 판매처와 배송사에 제공해요</label></div>
-    <div class="err" id="coErr" role="alert"></div>
-  </section>
+  </div>
+  <div class="side">
+    <div class="box">
+      <h2>주문 상품</h2>
+      <div class="item"><div class="thumb">3일분<br>키트</div><div class="grow"><b>1인 3일분 비상식량 키트</b><div class="sub">수량 <span id="coQ">1</span>개</div></div><b id="coAmt">39,900원</b></div>
+      <div class="sum" style="margin-top:16px"><div><span>상품 금액</span><span id="sItems">39,900원</span></div><div><span>배송비</span><span>3,000원</span></div><div class="tot"><span>총 결제 금액</span><span id="sTot">42,900원</span></div></div>
+    </div>
+    <div class="box">
+      <h2>결제 수단</h2>
+      <p class="sub" id="payLoading">결제 수단을 불러오는 중…</p>
+      <div id="payment-method"></div>
+      <div id="agreement"></div>
+      <div class="chk"><input class="ag" id="ag2" type="checkbox"><label for="ag2">(필수) 개인정보 수집·이용 동의 — 이름, 연락처, 이메일, 주소를 주문 처리와 배송에 쓰고, 거래 후 5년 보관해요</label></div>
+      <div class="chk"><input class="ag" id="ag3" type="checkbox"><label for="ag3">(필수) 개인정보 제3자 제공 동의 — 받는 분 이름·연락처·주소를 배송을 위해 구성품 판매처와 배송사에 제공해요</label></div>
+      <div class="err" id="coErr" role="alert"></div>
+      <button type="button" class="pcpay" data-act="pay" style="width:100%;margin-top:10px">결제하기</button>
+    </div>
+  </div>
   </form>
 </main>
 
 <main id="v-done" hidden>
-  <section style="text-align:center;padding:40px 16px">
-    <h1 id="dTitle">결제가 완료됐어요</h1>
-    <p class="sub" id="dSub"></p>
-    <p>주문번호 <b id="dId"></b></p>
-  </section>
-  <section><h2>주문 내용</h2><div class="kv" id="dInfo"></div></section>
-  <section><a class="btn ghost" href="#shop" style="width:100%">쇼핑 계속하기</a></section>
+  <div class="narrow">
+    <div class="box" style="text-align:center;padding:40px 22px">
+      <h1 id="dTitle" style="font-size:30px">결제가 완료됐어요</h1>
+      <p class="sub" id="dSub"></p>
+      <p>주문번호 <b id="dId"></b></p>
+    </div>
+    <div class="box"><h2>주문 내용</h2><div class="kv" id="dInfo"></div></div>
+    <a class="btn ghost" href="#shop" style="width:100%">쇼핑 계속하기</a>
+  </div>
 </main>
 
 <div class="bar" id="bar"><div id="barIn"></div></div>
@@ -271,6 +351,7 @@ function bar(v){
   else if(v==='checkout') b.innerHTML='<button type="button" class="grow" id="payBtn">'+won(PRICE*cart+SHIP)+' 결제하기</button>';
   else b.innerHTML='';
   $('bar').hidden=!b.innerHTML;
+  $('bar').classList.toggle('pc-hide',v==='shop'||v==='checkout');
 }
 function drawCart(){
   $('cartN').textContent=cart;
@@ -294,6 +375,7 @@ async function initPay(){
 function drawCheckout(){
   $('coQ').textContent=cart;$('coAmt').textContent=won(PRICE*cart);
   $('sItems').textContent=won(PRICE*cart);$('sTot').textContent=won(PRICE*cart+SHIP);
+  document.querySelector('.pcpay').textContent=won(PRICE*cart+SHIP)+' 결제하기';
   initPay();
 }
 function show(){
@@ -324,6 +406,9 @@ function openAddr(){
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.act==='addCart'){cart=Math.min(9,cart+pq);saveCart();t.textContent='담았어요 ✓';setTimeout(()=>{location.hash='cart'},500);return}
+  if(t.dataset.act==='buyNow'){cart=pq;saveCart();location.hash='checkout';return}
+  if(t.dataset.act==='pay'){pay(t);return}
   if(t.dataset.q){pq=Math.min(9,Math.max(1,pq+ +t.dataset.q));$('pq').textContent=pq}
   else if(t.dataset.c!==undefined){const d=+t.dataset.c;cart=d===0?0:Math.min(9,Math.max(1,cart+d));saveCart();drawCart();bar('cart')}
   else if(t.id==='addCart'){cart=Math.min(9,cart+pq);saveCart();t.textContent='담았어요 ✓';setTimeout(()=>{location.hash='cart'},500)}
