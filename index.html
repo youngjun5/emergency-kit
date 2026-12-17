@@ -28,7 +28,7 @@ section{padding:140px 0;border-bottom:1px solid var(--line)}h2{font:600 clamp(32
 details{border-bottom:1px solid var(--line);padding:24px 0}details:first-of-type{border-top:1px solid var(--line)}summary{font-size:18px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:'+';font-size:22px;font-weight:400;color:var(--acc)}details[open] summary::after{content:'−'}details p{margin:12px 0 0;color:var(--sub);font-size:15px}dl{display:grid;grid-template-columns:130px 1fr;gap:11px 20px;font-size:14px;margin:0;color:var(--sub)}dd{margin:0;color:var(--ink)}footer{padding:38px 0 110px;font-size:13px;color:var(--sub)}footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .app{padding:120px 0 140px;min-height:100vh}.app .test{color:var(--acc);font-size:14px;margin-bottom:20px}.box{background:#fff;border:1px solid #e1e3da;padding:30px;margin:0 0 16px}.box h2{font-family:inherit;font-size:21px;letter-spacing:-.03em;margin:0 0 12px}.narrow{max-width:680px;margin:0 auto;padding:0 20px}.co{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:24px;align-items:start;max-width:1320px;margin:0 auto;padding:0 var(--pad)}.co .side{position:sticky;top:96px}
 label{display:block;font-size:14px;color:var(--sub);margin:16px 0 6px}input,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border:1px solid #cdd2c8;border-radius:0;background:#fff;color:var(--ink);min-height:50px}input[readonly]{color:var(--sub);background:#f7f8f5}select option{background:#fff}.row{display:flex;gap:10px}.row>*{flex:1}button.ghost{background:transparent;color:var(--ink);border:1px solid #aeb7a9;padding:0 18px;min-height:50px;cursor:pointer;font-weight:600}button.sm{min-height:34px;font-size:14px;padding:0 12px}.chk{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.chk input{width:19px;height:19px;min-height:0;flex:none;margin-top:4px;accent-color:var(--acc)}.chk label{margin:0;color:var(--ink);font-size:14px;line-height:1.7}.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.opt{border:1px solid #cdd2c8;padding:14px;font-size:15px;color:var(--ink);margin:0;display:flex;gap:10px;align-items:center;cursor:pointer}.opt input{width:18px;height:18px;min-height:0;flex:none;accent-color:var(--acc)}.opt:has(input:checked){border-color:var(--acc);background:#f2f5ef}.panel{border-top:1px solid var(--line);margin-top:12px;padding-top:2px}.sum div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:15px}.sum .tot{font-size:20px;font-weight:700;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}.paywrap{background:#fff;border:1px solid #e1e3da;margin:12px 0;padding:8px 0;color:#111}.err{color:#a13a2c;font-size:14px;margin-top:12px;font-weight:600}.item{display:flex;gap:16px;align-items:center}.thumb{width:64px;height:64px;background:#e8ebe3;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--acc);text-align:center;line-height:1.4}.grow{flex:1}.empty{text-align:center;padding:48px 0;color:var(--sub)}.kv{display:grid;grid-template-columns:100px 1fr;gap:8px 12px;font-size:15px}.kv span:nth-child(odd){color:var(--sub)}.kv span{overflow-wrap:anywhere}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#f5f3ed;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.bar>div{max-width:560px;margin:auto;display:flex;gap:8px}.bar button{flex:1;min-height:52px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:white}.bar button.ghost{background:transparent;color:var(--ink);border:1px solid #9da69a}.pcpay{width:100%;margin-top:14px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #68815e;outline-offset:3px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#f5f3ed;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}.bar>div{max-width:560px;margin:auto;display:flex;gap:8px}.bar button,.bar a{flex:1;text-decoration:none;min-height:52px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:white}.bar button.ghost{background:transparent;color:var(--ink);border:1px solid #9da69a}.pcpay{width:100%;margin-top:14px}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid #68815e;outline-offset:3px}
 @media(min-width:900px){.bar.pc-hide{display:none}}
 @media(max-width:899px){:root{--pad:22px}html{scroll-padding-top:64px}.menu,.navr .order{display:none}nav .in{height:62px}.brand b{font-size:20px}.brand span{font-size:11px}.navr{font-size:13px}.hero{margin-top:62px;height:auto;min-height:710px;align-items:flex-end;padding:310px 0 74px}.hero .art{height:390px;object-position:72% center}.hero::after{background:linear-gradient(0deg,#f2f2ea 39%,rgba(242,242,234,.94) 46%,rgba(242,242,234,0) 72%)}.hero h1{font-size:35px;margin-bottom:18px;line-height:1.4}.hero p{font-size:15px;line-height:1.85;margin-bottom:25px;max-width:340px}.hero .lbl{margin-bottom:16px}.cta{gap:24px}.steps{bottom:25px}.btn{min-height:52px;padding:15px 24px}section{padding:88px 0}h2{font-size:30px;margin-bottom:18px}.lbl{margin-bottom:18px}.two,.vs{grid-template-columns:1fr;gap:36px}.list li{grid-template-columns:39px 1fr;padding:22px 0}.list h3{font-size:17px}.quote{min-height:400px}.quote blockquote{font-size:25px}.quote cite{font-size:12px}.vs{gap:0}.vs>div{padding:26px 0 10px}.vs>div+div{padding:26px 0 0;border-left:0;border-top:1px solid var(--line)}.kitimg{position:static;aspect-ratio:2/3;max-height:620px}.items .nm{font-size:16px}.items .q{font-size:15px}.items .n{width:34px}.facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid #c5cabd}.price{font-size:36px}.price small{display:block;margin:8px 0 0}.buyBtns{display:none}.co{grid-template-columns:1fr;padding:0 16px}.co .side{position:static}.pcpay{display:none}.box{padding:22px 18px}.app{padding-top:90px}.opts{grid-template-columns:1fr}dl{grid-template-columns:90px 1fr;gap:10px}footer{padding-bottom:130px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -75,7 +75,7 @@ details.it{padding:0!important;border-top:0!important}
 <nav id="nav"><div class="in">
   <a class="brand" href="#shop"><b>72H KIT</b><span>72시간 비상식량</span></a>
   <div class="menu"><a href="#why">왜 필요한가</a><a href="#kit">구성</a><a href="#buy">가격</a><a href="#faq">자주 묻는 질문</a></div>
-  <div class="navr"><a class="cartlink" href="#cart">장바구니<span id="cartN">0</span></a><a class="order" href="#buy">주문하기</a></div>
+  <div class="navr"><a class="cartlink" href="#cart" style="display:none">장바구니<span id="cartN">0</span></a><a class="order" href="#buy">주문하기</a></div>
 </div></nav>
 
 <main id="v-shop">
@@ -165,9 +165,9 @@ details.it{padding:0!important;border-top:0!important}
       <h2>1인 3일분 비상식량 키트</h2>
       <div class="price">39,900원<small>배송비 3,000원</small></div>
       <p class="sub">결제 후 당일 주문 접수, 보통 다음 날 도착해요.</p>
-      <div class="qtyrow"><span class="sub">수량</span>
+      <div class="qtyrow" style="display:none"><span class="sub">수량</span>
         <span class="qty"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><span id="pq">1</span><button type="button" data-q="1" aria-label="수량 늘리기">+</button></span></div>
-      <div class="buyBtns"><button type="button" class="btn" data-act="buyNow">바로 구매</button><button type="button" class="btn line" data-act="addCart">장바구니 담기</button></div>
+      <div class="buyBtns"><a class="btn" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener">네이버페이로 구매하기</a></div>
     </div>
     <div>
       <div class="facts" style="margin-top:0">
@@ -283,7 +283,7 @@ details.it{padding:0!important;border-top:0!important}
 </main>
 
 <div class="bar" id="bar"><div id="barIn"></div></div>
-<footer><div class="in"><span>72H KIT · 1인 3일분 비상식량 키트 · 테스트 판매</span><span>결제는 토스페이먼츠 테스트 모드로 동작해요</span></div></footer>
+<footer><div class="in"><span>72H KIT · 1인 3일분 비상식량 키트 · 테스트 판매</span><span>주문·결제는 네이버 스마트스토어에서 진행돼요</span></div></footer>
 <script>
 {
 const PRICE=39900, SHIP=3000;
@@ -298,7 +298,7 @@ const saveCart=()=>{try{localStorage.setItem('kitCart',String(cart))}catch(e){};
 
 function bar(v){
   const b=$('barIn');
-  if(v==='shop') b.innerHTML='<button type="button" class="ghost grow" id="addCart">장바구니 담기</button><button type="button" class="grow" id="buyNow">바로 구매</button>';
+  if(v==='shop') b.innerHTML='<a class="grow" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">네이버페이로 구매하기</a>';
   else if(v==='cart'&&cart) b.innerHTML='<button type="button" class="grow" id="goCo">'+won(PRICE*cart+SHIP)+' 주문하기</button>';
   else if(v==='checkout') b.innerHTML='<button type="button" class="grow" id="payBtn">'+won(PRICE*cart+SHIP)+' 결제하기</button>';
   else b.innerHTML='';
