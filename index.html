@@ -34,11 +34,11 @@ nav .in{display:flex;align-items:center;justify-content:space-between;height:72p
 .order{text-decoration:none;font-weight:600;padding-bottom:3px;border-bottom:1px solid var(--acc)}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero .art{position:absolute;right:-2%;top:50%;width:min(62vw,860px);transform:translateY(-46%);opacity:.95;animation:zoom 18s ease-in-out infinite alternate}
-@keyframes zoom{to{transform:translateY(-46%) scale(1.07)}}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,18,16,.96) 0%,rgba(13,18,16,.35) 55%,rgba(13,18,16,.12) 100%);pointer-events:none}
-.hero .copy{position:relative;z-index:1;max-width:none;padding-top:72px}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,60px);white-space:nowrap;line-height:1.34;letter-spacing:-.02em;margin:0 0 24px}
+.hero .art{position:absolute;top:0;right:0;width:58%;height:100%;object-fit:cover;object-position:85% 50%;animation:zoom 18s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,var(--bg) 42%,rgba(13,18,16,.5) 56%,rgba(13,18,16,0) 75%),linear-gradient(0deg,rgba(13,18,16,.5),transparent 25%,transparent 80%,rgba(13,18,16,.5));pointer-events:none}
+.hero .copy{position:relative;z-index:1;width:100%;padding-top:72px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,3.9vw,58px);white-space:nowrap;line-height:1.34;letter-spacing:-.02em;margin:0 0 24px}
 .hero p{font-size:18px;line-height:1.8;color:var(--sub);max-width:470px;margin:0 0 40px}
 .cta{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
 .btn{font:inherit;font-weight:700;font-size:16px;background:var(--acc);color:#140b04;border:0;border-radius:2px;padding:16px 30px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -55,7 +55,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.35;lett
 .list .n{font-family:var(--serif);font-size:15px;color:var(--acc);padding-top:4px}
 .list h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px;line-height:1.45}
 .list p{margin:0;font-size:15.5px;color:var(--sub)}
-.quote{text-align:center;padding:170px 0;background:var(--bg2)}
+.quote{text-align:center;padding:0;min-height:560px;display:flex;align-items:center;background:linear-gradient(rgba(13,18,16,.55),rgba(13,18,16,.55)),radial-gradient(ellipse at center,rgba(13,18,16,.55),transparent 70%),url(img/band.jpg) center/cover}
+.quote .in{width:100%}
 .quote blockquote{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.5;margin:0 auto;max-width:900px;letter-spacing:-.01em}
 .quote cite{display:block;margin-top:26px;font-style:normal;font-size:14px;color:var(--sub)}
 .vs{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
@@ -72,6 +73,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:44px;line-height:1.35;lett
 .items .ds{font-size:15.5px;color:var(--sub)}
 .items .q{text-align:right;white-space:nowrap;font-family:var(--serif);font-size:20px}
 .items .q small{display:block;font-family:inherit;font-size:14px;color:var(--sub)}
+.kitimg{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;position:sticky;top:100px}
 .dayline{margin-top:28px;font-size:16px;color:var(--sub)}.dayline b{color:var(--ink);font-weight:600}
 /* buy */
 .buy{background:var(--bg2)}
@@ -144,7 +146,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   .navr .order{display:none}
   nav .in{height:60px}.brand b{font-size:21px}
   .hero{min-height:92vh;align-items:flex-end;padding-bottom:110px}
-  .hero .art{width:118vw;right:-28%;top:30%}
+  .hero .art{width:100%;object-position:78% 30%}
   .hero::after{background:linear-gradient(0deg,rgba(13,18,16,.97) 42%,rgba(13,18,16,.4) 75%,rgba(13,18,16,.2) 100%)}
   .hero h1{font-size:34px}
   .hero p{font-size:16px;margin-bottom:28px}
@@ -153,7 +155,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
   h2{font-size:30px}
   .two,.vs{grid-template-columns:1fr;gap:40px}
   .vs>div{padding:28px 0 4px}.vs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .quote{padding:100px 0}.quote blockquote{font-size:26px}
+  .quote{min-height:440px}.quote blockquote{font-size:26px}
+  .kitimg{position:static;aspect-ratio:4/3}
   .items .nm{font-size:19px}.items .q{font-size:17px}
   .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(3){border-left:0;padding-left:0}.facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .price{font-size:40px}
@@ -175,24 +178,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 
 <main id="v-shop">
   <div class="hero">
-    <svg class="art" viewBox="0 0 600 420" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <g stroke="#eef0ea" stroke-opacity=".55" stroke-width="1.6">
-        <path d="M70 350h470"/>
-        <rect x="80" y="130" width="52" height="220" rx="14"/><rect x="142" y="130" width="52" height="220" rx="14"/><rect x="204" y="130" width="52" height="220" rx="14"/>
-        <rect x="93" y="104" width="26" height="26" rx="5"/><rect x="155" y="104" width="26" height="26" rx="5"/><rect x="217" y="104" width="26" height="26" rx="5"/>
-        <path d="M86 190h40M148 190h40M210 190h40" stroke-opacity=".3"/>
-        <ellipse cx="300" cy="300" rx="30" ry="9"/><path d="M270 300v40c0 5 13 9 30 9s30-4 30-9v-40"/>
-        <ellipse cx="368" cy="300" rx="30" ry="9"/><path d="M338 300v40c0 5 13 9 30 9s30-4 30-9v-40"/>
-        <ellipse cx="334" cy="252" rx="30" ry="9"/><path d="M304 252v36"/><path d="M364 252v36"/>
-        <rect x="416" y="196" width="72" height="154" rx="4"/>
-        <rect x="498" y="262" width="58" height="88" rx="10"/><rect x="494" y="242" width="66" height="22" rx="5"/>
-      </g>
-      <g stroke="#e8762c" stroke-width="1.8">
-        <circle cx="440" cy="236" r="3"/><circle cx="466" cy="262" r="3"/><circle cx="444" cy="292" r="3"/><circle cx="468" cy="320" r="3"/>
-        <path d="M430 150l92-20 6 30-92 20z"/>
-        <path d="M168 60c0 0 18 22 18 34a18 18 0 0 1-36 0c0-12 18-34 18-34z"/>
-      </g>
-    </svg>
+    <img class="art" src="img/hero.jpg" alt="물 2L 6병, 참치캔, 크래커, 땅콩버터, 단백질바가 담긴 키트 박스" fetchpriority="high">
     <div class="in copy">
       <div class="lbl">1인 · 72시간 · 조리 없이</div>
       <h1>불이 꺼져도,<br>사흘은 버틸 수 있게</h1>
@@ -240,12 +226,14 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 
   <section id="kit"><div class="in two">
     <div>
+      <img class="kitimg" src="img/kit.jpg" alt="크래커, 땅콩버터, 참치캔, 단백질바, 생수" loading="lazy">
+    </div>
+    <div>
       <div class="lbl">구성</div>
       <h2>다섯 가지로 채운<br>사흘치 식탁</h2>
       <p class="sub">크래커에 땅콩버터를 발라 한 끼, 참치로 단백질, 단백질바로 간식, 그리고 물.</p>
       <p class="dayline"><b>하루 이렇게 드세요</b><br>크래커 2/3봉 · 땅콩버터 1/3통 · 참치 2캔 · 단백질바 1/3봉 · 물 4L</p>
-      <p class="sub" style="font-size:14px">열량은 비슷한 제품 표시값으로 잡은 추정치예요.</p>
-    </div>
+      <p class="sub" style="font-size:14px;margin-bottom:32px">열량은 비슷한 제품 표시값으로 잡은 추정치예요.</p>
     <table class="items">
       <tr><td class="n">01</td><td><div class="nm">한입 참깨크래커 200g</div><div class="ds">주식 · 탄수화물</div></td><td class="q">2봉<small>약 2,000kcal</small></td></tr>
       <tr><td class="n">02</td><td><div class="nm">피넛버터 크리미 340g</div><div class="ds">지방 · 단백질</div></td><td class="q">1통<small>약 2,000kcal</small></td></tr>
@@ -253,6 +241,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
       <tr><td class="n">04</td><td><div class="nm">단백질바 미니 224g</div><div class="ds">간식</div></td><td class="q">1봉<small>약 975kcal</small></td></tr>
       <tr><td class="n">05</td><td><div class="nm">미네랄워터 2L</div><div class="ds">마실 물 · 하루 4L</div></td><td class="q">6병<small>12L</small></td></tr>
     </table>
+    </div>
   </div></section>
 
   <section id="buy" class="buy"><div class="in two">
