@@ -69,13 +69,16 @@ details.it{padding:0!important;border-top:0!important}
 .facts2 li:first-child{border-top:0}
 .facts2 .src{margin:14px 0 0;font-size:13px;color:var(--sub)}
 @media(max-width:899px){.crs{grid-template-columns:1fr}.cr,.cr+.cr{padding:24px 0;border-left:0}.rhead{margin-bottom:32px}.facts2{padding:24px 20px;margin-top:40px}}
+/* Smartstore link by default; own checkout with ?direct (until live keys are in) */
+html:not(.direct) .dc,html.direct .ss{display:none!important}
 </style>
+<script>try{if(/[?&]direct\b/.test(location.search))sessionStorage.setItem('kitDirect','1');if(sessionStorage.getItem('kitDirect'))document.documentElement.classList.add('direct')}catch(e){}</script>
 </head>
 <body>
 <nav id="nav"><div class="in">
   <a class="brand" href="#shop"><b>72H KIT</b><span>72시간 비상식량</span></a>
   <div class="menu"><a href="#why">왜 필요한가</a><a href="#kit">구성</a><a href="#buy">가격</a><a href="#faq">자주 묻는 질문</a></div>
-  <div class="navr"><a class="cartlink" href="#cart" style="display:none">장바구니<span id="cartN">0</span></a><a class="order" href="#buy">주문하기</a></div>
+  <div class="navr"><a class="cartlink dc" href="#cart">장바구니<span id="cartN">0</span></a><a class="order" href="#buy">주문하기</a></div>
 </div></nav>
 
 <main id="v-shop">
@@ -165,9 +168,9 @@ details.it{padding:0!important;border-top:0!important}
       <h2>1인 3일분 비상식량 키트</h2>
       <div class="price">39,900원<small>배송비 3,000원</small></div>
       <p class="sub">결제 후 당일 주문 접수, 보통 다음 날 도착해요.</p>
-      <div class="qtyrow" style="display:none"><span class="sub">수량</span>
+      <div class="qtyrow dc"><span class="sub">수량</span>
         <span class="qty"><button type="button" data-q="-1" aria-label="수량 줄이기">−</button><span id="pq">1</span><button type="button" data-q="1" aria-label="수량 늘리기">+</button></span></div>
-      <div class="buyBtns"><a class="btn" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener">네이버페이로 구매하기</a></div>
+      <div class="buyBtns"><a class="btn ss" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener">네이버페이로 구매하기</a><button type="button" class="btn dc" data-act="buyNow">바로 구매</button><button type="button" class="btn line dc" data-act="addCart">장바구니 담기</button></div>
     </div>
     <div>
       <div class="facts" style="margin-top:0">
@@ -289,6 +292,10 @@ details.it{padding:0!important;border-top:0!important}
 const PRICE=39900, SHIP=3000;
 // Toss Payments documentation test key (public, no real charge). Swap for your own live_gck_ key when going live.
 const CLIENT_KEY='test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm';
+// Order/payment API (worker/). Local: wrangler dev on :8787.
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8787':'https://kit-api.youngjun981221.workers.dev';
+const DIRECT=document.documentElement.classList.contains('direct');
+const post=(p,b)=>fetch(API+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.message||j.error||r.status),j);return j});
 const $=id=>document.getElementById(id);
 const won=n=>n.toLocaleString('ko-KR')+'원';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -298,7 +305,8 @@ const saveCart=()=>{try{localStorage.setItem('kitCart',String(cart))}catch(e){};
 
 function bar(v){
   const b=$('barIn');
-  if(v==='shop') b.innerHTML='<a class="grow" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">네이버페이로 구매하기</a>';
+  if(v==='shop'&&DIRECT) b.innerHTML='<button type="button" class="ghost grow" id="addCart">장바구니 담기</button><button type="button" class="grow" id="buyNow">바로 구매</button>';
+  else if(v==='shop') b.innerHTML='<a class="grow" href="https://smartstore.naver.com/happyp5stman/products/13958315465" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:center">네이버페이로 구매하기</a>';
   else if(v==='cart'&&cart) b.innerHTML='<button type="button" class="grow" id="goCo">'+won(PRICE*cart+SHIP)+' 주문하기</button>';
   else if(v==='checkout') b.innerHTML='<button type="button" class="grow" id="payBtn">'+won(PRICE*cart+SHIP)+' 결제하기</button>';
   else b.innerHTML='';
@@ -401,37 +409,39 @@ function check(){
 }
 async function pay(btn){
   const err=check(); $('coErr').textContent=err; if(err) return;
-  const o={id:'KIT'+Date.now()+Math.random().toString(36).slice(2,8),at:Date.now(),qty:cart,amount:PRICE*cart+SHIP,
+  const o={qty:cart,
     buyer:{name:$('bName').value.trim(),tel:$('bTel').value.trim(),mail:$('bMail').value.trim()},
     ship:{name:$('rName').value.trim(),tel:$('rTel').value.trim(),zip:$('zip').value,addr1:$('addr1').value,addr2:$('addr2').value.trim(),
       memo:$('memo').value==='etc'?$('memoTxt').value.trim():$('memo').value,gate:$('gate').value==='note'?$('gateTxt').value.trim():$('gate').value},
     delivery:val('dlv')==='date'?'희망일 '+$('wantDay').value+' '+$('wantTime').value:'빠른 배송 (다음 날)'};
-  try{sessionStorage.setItem('kitPending',JSON.stringify(o))}catch(e){}
   const base=location.origin+location.pathname;
   btn.disabled=true;
   try{
-    await widgets.requestPayment({orderId:o.id,orderName:'1인 3일분 비상식량 키트 × '+o.qty,successUrl:base+'?r=ok',failUrl:base+'?r=fail',
+    // the server stores the order and decides the amount; the widget charges exactly that
+    const s=await post('/orders',o);
+    await widgets.setAmount({currency:'KRW',value:s.amount});
+    await widgets.requestPayment({orderId:s.id,orderName:s.orderName,successUrl:base+'?r=ok',failUrl:base+'?r=fail',
       customerEmail:o.buyer.mail,customerName:o.buyer.name,customerMobilePhone:o.buyer.tel.replace(/\D/g,'')});
-  }catch(e){$('coErr').textContent='결제를 시작하지 못했어요: '+(e.message||e.code||'')}
+  }catch(e){$('coErr').textContent=e.code==='USER_CANCEL'?'결제를 취소했어요.':'결제를 시작하지 못했어요: '+(e.message||e.code||'')}
   btn.disabled=false;
 }
-function showDone(o,info){
-  lastOrder=o;
+function showDone(o){
+  lastOrder=o; const i=o.info, p=o.payment||{};
   $('dId').textContent=o.id;
-  $('dTitle').textContent=info.title; $('dSub').textContent=info.sub;
-  $('dInfo').innerHTML=[['상품','1인 3일분 비상식량 키트 × '+o.qty],['결제 금액',won(o.amount)],['받는 분',o.ship.name+' · '+o.ship.tel],['주소','('+o.ship.zip+') '+o.ship.addr1+' '+o.ship.addr2],['요청사항',o.ship.memo+' / 현관: '+o.ship.gate],['배송',o.delivery]].map(([k,v])=>'<span>'+esc(k)+'</span><span>'+esc(v)+'</span>').join('');
+  $('dTitle').textContent='결제가 완료됐어요';
+  $('dSub').textContent=p.test?'테스트 결제라 실제로 돈이 빠져나가지 않았어요.':'주문이 접수됐어요. 보통 다음 날 도착해요.';
+  $('dInfo').innerHTML=[['상품','1인 3일분 비상식량 키트 × '+o.qty],['결제 금액',won(o.amount)+(p.method?' · '+(p.easyPay||p.method):'')],['받는 분',i.ship.name+' · '+i.ship.tel],['주소','('+i.ship.zip+') '+i.ship.addr1+' '+i.ship.addr2],['요청사항',i.ship.memo+' / 현관: '+i.ship.gate],['배송',i.delivery]].map(([k,v])=>'<span>'+esc(k)+'</span><span>'+esc(v)+'</span>').join('');
   history.replaceState(null,'',location.pathname+'#done'); show();
 }
 // back from Toss payment window
 const q=new URLSearchParams(location.search);
 if(q.get('r')){
-  let o=null; try{o=JSON.parse(sessionStorage.getItem('kitPending')||'null')}catch(e){}
-  if(q.get('r')==='ok'&&o&&q.get('orderId')===o.id&&+q.get('amount')===o.amount){
-    cart=0; saveCart(); sessionStorage.removeItem('kitPending');
-    showDone(o,{title:'결제가 완료됐어요',sub:'테스트 결제라 실제로 돈이 빠져나가지 않았어요. 주문 내용을 확인해 주세요.'});
-  }else if(q.get('r')==='ok'){
-    history.replaceState(null,'',location.pathname+'#checkout'); saveCart(); show();
-    $('coErr').textContent='결제 금액이나 주문번호가 맞지 않아 주문을 완료하지 않았어요. 다시 시도해 주세요.';
+  if(q.get('r')==='ok'){
+    // the server checks the amount against the stored order and confirms with Toss
+    post('/confirm',{paymentKey:q.get('paymentKey'),orderId:q.get('orderId'),amount:+q.get('amount')})
+      .then(o=>{cart=0;saveCart();showDone(o)})
+      .catch(e=>{history.replaceState(null,'',location.pathname+'#checkout');saveCart();show();
+        $('coErr').textContent='결제를 승인하지 못해 주문이 완료되지 않았어요. 승인 전이라 돈은 빠져나가지 않았어요. ('+(e.message||'')+')'});
   }else{
     history.replaceState(null,'',location.pathname+'#checkout'); saveCart(); show();
     $('coErr').textContent=q.get('code')==='PAY_PROCESS_CANCELED'?'결제를 취소했어요.':'결제에 실패했어요: '+(q.get('message')||'');

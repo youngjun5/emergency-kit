@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>주문 관리 · 72H KIT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#f5f3ed;--bg2:#eae9e1;--ink:#242b24;--sub:#646b60;--line:#d3d5ca;--acc:#354c39;--warn:#9a4b1c}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,-apple-system,sans-serif}
+.in{max-width:1100px;margin:auto;padding:24px 18px 80px}
+h1{font-size:24px;margin:0}h2{font-size:15px;margin:0 0 8px}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:1px solid var(--acc);background:var(--acc);color:#fff;padding:9px 16px}
+button.ghost{background:transparent;color:var(--ink);border-color:#9da69a}
+input,select,textarea{border:1px solid var(--line);background:#fff;padding:9px 12px;color:var(--ink)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:20px}
+.stats div{padding:16px 0 16px 16px;border-left:1px solid var(--line)}.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font-size:24px}.stats span{color:var(--sub);font-size:13px}
+.tools{display:flex;gap:16px;align-items:center;margin-bottom:12px;color:var(--sub);font-size:14px}
+.ord{background:#fff;border:1px solid var(--line);margin-bottom:14px}
+.oh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+.oh .id{font-weight:700}.oh .t{color:var(--sub);font-size:13px}.oh .amt{margin-left:auto;font-weight:700}
+.tag{font-size:12px;padding:2px 8px;border:1px solid var(--line);background:#fff}.tag.test{color:var(--warn);border-color:var(--warn)}
+.ob{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;padding:16px}
+.ob p{margin:0;font-size:14px}.sub{color:var(--sub)}
+.cartlist{margin:0;padding-left:18px;font-size:14px}
+.st-pending{opacity:.6}
+textarea{width:100%;min-height:58px;resize:vertical;font-size:14px}
+.login{max-width:360px;margin:15vh auto;display:grid;gap:10px}
+.err{color:var(--warn);font-size:14px;min-height:20px}
+@media(max-width:800px){.ob{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0;padding-left:0}}
+</style>
+</head>
+<body>
+<div class="in">
+  <form class="login" id="login" hidden>
+    <h1>주문 관리</h1>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="관리자 비밀번호">
+    <button>들어가기</button>
+    <div class="err" id="lerr"></div>
+  </form>
+  <div id="app" hidden>
+    <div class="top"><h1>주문 관리</h1><div style="display:flex;gap:8px"><button class="ghost" id="reload">새로고침</button><button class="ghost" id="out">나가기</button></div></div>
+    <div class="stats" id="stats"></div>
+    <div class="tools"><label><input type="checkbox" id="showPending"> 결제 안 된 주문도 보기</label><span id="when"></span></div>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+{
+const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'http://127.0.0.1:8787':'https://kit-api.youngjun981221.workers.dev';
+// What to put in the SSG 쓱배송 cart for ONE kit
+const KIT=[['노브랜드 한입 참깨크래커 200g',2],['노브랜드 피넛버터 크리미 340g',1],['노브랜드 담백한 살코기참치 90g',6],['노브랜드 단백질바 미니 224g',1],['노브랜드 미네랄워터 2L',6]];
+const ST={pending:'결제 전',paid:'결제 완료 · 장보기 전',ordered:'쓱배송 주문 완료',shipping:'배송 중',delivered:'배송 완료',canceled:'취소'};
+const $=id=>document.getElementById(id), won=n=>n.toLocaleString('ko-KR')+'원';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kst=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+let pw=sessionStorage.getItem('kitAdmin')||'', orders=[];
+
+async function api(path,body){
+  const r=await fetch(API+path,{method:body?'POST':'GET',headers:{'Authorization':'Bearer '+pw,'Content-Type':'application/json'},body:body&&JSON.stringify(body)});
+  if(r.status===401){logout('비밀번호가 맞지 않아요.');throw new Error('unauthorized')}
+  if(!r.ok) throw new Error((await r.json().catch(()=>({}))).error||r.status);
+  return r.json();
+}
+function logout(msg){pw='';sessionStorage.removeItem('kitAdmin');$('app').hidden=true;$('login').hidden=false;$('lerr').textContent=msg||''}
+async function load(){
+  orders=await api('/admin/orders');
+  $('login').hidden=true;$('app').hidden=false;$('when').textContent='불러온 시각 '+kst(Date.now());
+  draw();
+}
+function draw(){
+  const paid=orders.filter(o=>!['pending','canceled'].includes(o.status));
+  const todo=orders.filter(o=>o.status==='paid');
+  const today=new Date().toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'});
+  $('stats').innerHTML=[[todo.length+'건','장보기 할 주문'],[paid.length+'건','결제 완료 전체'],[won(paid.reduce((s,o)=>s+o.amount,0)),'결제 금액 합계'],[paid.filter(o=>new Date(o.created_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})===today).length+'건','오늘 주문']]
+    .map(([b,s])=>'<div><b>'+b+'</b><span>'+s+'</span></div>').join('');
+  const show=orders.filter(o=>$('showPending').checked||o.status!=='pending');
+  $('list').innerHTML=show.length?show.map(card).join(''):'<p class="sub">아직 결제된 주문이 없어요.</p>';
+}
+function card(o){
+  const i=o.info,p=o.payment||{},s=i.ship;
+  return '<div class="ord st-'+o.status+'" data-id="'+esc(o.id)+'">'+
+   '<div class="oh"><span class="id">'+esc(o.id)+'</span><span class="t">'+kst(o.created_at)+'</span>'+
+   '<select data-f="status">'+Object.entries(ST).map(([k,v])=>'<option value="'+k+'"'+(k===o.status?' selected':'')+'>'+v+'</option>').join('')+'</select>'+
+   (p.test?'<span class="tag test">테스트 결제</span>':'')+
+   '<span class="amt">'+won(o.amount)+(p.method?' · '+esc(p.easyPay||p.method):'')+(p.receiptUrl?' · <a href="'+esc(p.receiptUrl)+'" target="_blank" rel="noopener">영수증</a>':'')+'</span></div>'+
+   '<div class="ob">'+
+    '<div><h2>받는 분</h2><p><b>'+esc(s.name)+'</b> · '+esc(s.tel)+'</p><p>('+esc(s.zip)+') '+esc(s.addr1)+' '+esc(s.addr2)+'</p><p class="sub">'+esc(s.memo)+' / 현관: '+esc(s.gate)+'</p><p class="sub">'+esc(i.delivery)+'</p>'+
+     '<p style="margin-top:10px"><button class="ghost" data-copy="'+esc(s.name+'\t'+s.tel+'\t'+s.zip+'\t'+s.addr1+'\t'+s.addr2+'\t'+s.memo)+'">배송지 복사</button></p></div>'+
+    '<div><h2>쓱배송 장바구니 (키트 '+o.qty+'개)</h2><ul class="cartlist">'+KIT.map(([n,c])=>'<li>'+esc(n)+' × <b>'+c*o.qty+'</b></li>').join('')+'</ul></div>'+
+    '<div><h2>주문자</h2><p>'+esc(i.buyer.name)+' · '+esc(i.buyer.tel)+'</p><p class="sub">'+esc(i.buyer.mail)+'</p>'+
+     '<h2 style="margin-top:12px">메모</h2><textarea data-f="note" placeholder="SSG 주문번호, 연락 내용 등">'+esc(o.note||'')+'</textarea></div>'+
+   '</div></div>';
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();pw=$('pw').value;sessionStorage.setItem('kitAdmin',pw);load().catch(()=>{})});
+$('reload').onclick=()=>load().catch(e=>alert('불러오지 못했어요: '+e.message));
+$('out').onclick=()=>logout();
+$('showPending').onchange=draw;
+document.addEventListener('change',async e=>{
+  const f=e.target.dataset.f, id=e.target.closest('.ord')?.dataset.id; if(!f||!id) return;
+  try{await api('/admin/orders/'+encodeURIComponent(id),{[f]:e.target.value});const o=orders.find(x=>x.id===id);o[f]=e.target.value;if(f==='status')draw()}
+  catch(err){if(err.message!=='unauthorized')alert('저장하지 못했어요: '+err.message)}
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return;
+  navigator.clipboard.writeText(b.dataset.copy.replace(/\t/g,' ')).then(()=>{b.textContent='복사했어요';setTimeout(()=>b.textContent='배송지 복사',1200)});
+});
+pw?load().catch(()=>{}):logout();
+}
+</script>
+</body>
+</html>

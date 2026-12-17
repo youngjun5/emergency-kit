@@ -1,0 +1,16 @@
+name = "kit-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://youngjun5.github.io,http://localhost:8766,http://127.0.0.1:8766"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kit-orders"
+database_id = "89a9e445-5a55-402f-8bf7-1524aaba4ad8"
+
+# Secrets (never in this file):
+#   TOSS_SECRET_KEY  -> wrangler secret put TOSS_SECRET_KEY
+#   ADMIN_PASSWORD   -> wrangler secret put ADMIN_PASSWORD
+# For local runs put them in worker/.dev.vars (git-ignored).
