@@ -4,7 +4,7 @@
 // GET  /admin/orders           list orders                 (Authorization: Bearer <ADMIN_PASSWORD>)
 // POST /admin/orders/:id       update status / note        (same auth)
 
-const PRICE = 39900, SHIP = 3000, MAX_QTY = 9;
+const PRICE = 41900, SHIP = 3000, MAX_QTY = 9;
 const STATUSES = ['pending', 'paid', 'ordered', 'shipping', 'delivered', 'canceled'];
 
 export default {

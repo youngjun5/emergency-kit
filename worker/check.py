@@ -17,7 +17,7 @@ def call(path, body=None, auth=False, method=None, origin=None):
 order = {'qty': 2, 'buyer': {'name': '테스트', 'tel': '010-0000-0000', 'mail': 't@example.com'},
          'ship': {'name': '테스트', 'tel': '010-0000-0000', 'zip': '13529', 'addr1': '경기 성남시 분당구 판교역로 166', 'addr2': '1층', 'memo': '문 앞', 'gate': '자유 출입'},
          'delivery': '빠른 배송'}
-s, o, _ = call('/orders', order); assert s == 200 and o['amount'] == 39900 * 2 + 3000, (s, o)
+s, o, _ = call('/orders', order); assert s == 200 and o['amount'] == 41900 * 2 + 3000, (s, o)
 s, r, _ = call('/confirm', {'paymentKey': 'x', 'orderId': o['id'], 'amount': 100}); assert r['error'] == 'amount_mismatch', r
 s, r, _ = call('/confirm', {'paymentKey': 'tgen_fake', 'orderId': o['id'], 'amount': o['amount']})
 assert s == 400 and r['error'].startswith('toss_') and 'UNAUTHORIZED' not in r['error'], r   # Toss reached, key accepted
